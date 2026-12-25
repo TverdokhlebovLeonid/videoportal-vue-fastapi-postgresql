@@ -4,9 +4,13 @@ version = "0.1.0"
 description = "VideoPortal FastAPI"
 requires-python = ">=3.13"
 dependencies = [
+    "videoportal-core",
     "fastapi>=0.115",
     "uvicorn[standard]>=0.34",
 ]
+
+[tool.uv.sources]
+videoportal-core = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]

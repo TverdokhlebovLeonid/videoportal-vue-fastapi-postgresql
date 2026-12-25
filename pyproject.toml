@@ -5,6 +5,12 @@ description = "VideoPortal monorepo"
 requires-python = ">=3.13"
 dependencies = []
 
+[tool.uv.workspace]
+members = ["packages/core", "backend"]
+
+[tool.uv]
+package = false
+
 [dependency-groups]
 dev = [
     "ruff>=0.11",
@@ -16,8 +22,11 @@ dev = [
 [tool.ruff]
 line-length = 100
 target-version = "py313"
-src = ["backend/app"]
+src = ["packages/core/src", "backend/app"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "ASYNC"]
 ignore = ["B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["videoportal_core", "app"]

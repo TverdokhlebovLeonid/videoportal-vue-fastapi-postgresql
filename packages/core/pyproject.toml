@@ -5,6 +5,8 @@ description = "Shared settings, models, storage and media tokens"
 requires-python = ">=3.13"
 dependencies = [
     "pydantic-settings>=2.8",
+    "sqlalchemy[asyncio]>=2.0.40",
+    "asyncpg>=0.30",
 ]
 
 [build-system]
